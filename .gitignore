@@ -13,3 +13,4 @@ tests/e2e/screenshots/
 next-env.d.ts
 *.zip
 golden-fleece-startseite.html
+golden-fleece-website.html
