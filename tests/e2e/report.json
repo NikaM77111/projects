@@ -1,0 +1,260 @@
+{
+  "date": "2026-12-21T16:03:30.321Z",
+  "results": [
+    {
+      "name": "/ redirects to preferred language (de, en)",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "all 12 pages return 200",
+      "status": "PASS",
+      "detail": "12 pages"
+    },
+    {
+      "name": "internal folder URL redirects to localized slug (/de/menu → /de/speisekarte)",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "unknown page returns 404",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "every internal link on every page resolves (no 404)",
+      "status": "PASS",
+      "detail": "12 unique internal links"
+    },
+    {
+      "name": "menu anchors exist for every section link",
+      "status": "PASS",
+      "detail": "7 sections, 48 dishes rendered"
+    },
+    {
+      "name": "tel:, mailto: and external links are well-formed",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "language switch keeps the page (DE Speisekarte → EN menu)",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "security headers on pages",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "no inline script runs without nonce (CSP enforced in browser)",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "no source maps served",
+      "status": "PASS",
+      "detail": "9 bundles checked"
+    },
+    {
+      "name": "1. first visit: no cookies, no storage, no third-party request on any page",
+      "status": "PASS",
+      "detail": "0 cookies, 0 storage keys, 0 external requests"
+    },
+    {
+      "name": "2. reject all: choice stored, map stays local",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "3. individual consent (map switch + save) loads OSM only after consent",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "4. allow all, 5. withdraw, 6. revisit",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "click-to-load map without stored consent (one-off)",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "reject and accept are equally prominent (same button style)",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "client-side validation shows field errors and focuses first invalid field",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "real submission via browser → mail delivered to SMTP, success shown only afterwards",
+      "status": "PASS",
+      "detail": "1 mail received by SMTP sink"
+    },
+    {
+      "name": "API: CSRF – foreign Origin and missing Origin rejected (403)",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "API: honeypot and too-fast submissions rejected, nothing sent",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "API: server-side validation (422 with field list), oversized body (413), malformed JSON (400)",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "API: header injection attempt does not create extra recipients",
+      "status": "PASS",
+      "detail": "sent with folded name, single recipient"
+    },
+    {
+      "name": "API: SMTP not configured → 503 not_configured (no false success)",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "UI: not_configured shows error with direct contact alternatives",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "API: rate limit (429 after 5 requests / 10 min per client)",
+      "status": "PASS",
+      "detail": "503,503,503,503,503,429,429"
+    },
+    {
+      "name": "API: GET not allowed",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "server logs contain no personal data from submissions",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "mobile navigation: open, focus inside, Escape closes and returns focus, navigates",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "gallery lightbox: opens, arrow keys step, Escape closes, focus returns",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "keyboard: skip link is first focusable and targets main",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "axe-core WCAG 2.2 A/AA: no violations (desktop + mobile, all pages)",
+      "status": "PASS",
+      "detail": "24 page/viewport combinations"
+    },
+    {
+      "name": "no horizontal overflow on any page/viewport",
+      "status": "PASS",
+      "detail": "9 viewports × 12 pages"
+    },
+    {
+      "name": "200% text size at 320px: no horizontal overflow",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "touch targets ≥ 44×44 px for interactive elements (mobile, all pages)",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "mobile quick bar never covers the last content (footer fully reachable)",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "reduced motion respected (no smooth scroll, transitions ~0)",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "LCP / CLS / transferred JS on mobile emulation (4× CPU, Fast-3G-like)",
+      "status": "PASS",
+      "detail": {
+        "/de": {
+          "lcp": 1624,
+          "cls": 0.026,
+          "ttfb": 151,
+          "jsKB": 487
+        },
+        "/de/speisekarte": {
+          "lcp": 812,
+          "cls": 0,
+          "ttfb": 151,
+          "jsKB": 466
+        },
+        "/de/kontakt": {
+          "lcp": 804,
+          "cls": 0,
+          "ttfb": 152,
+          "jsKB": 474
+        }
+      }
+    }
+  ],
+  "axeSummary": {
+    "desktop /de": 0,
+    "desktop /de/speisekarte": 0,
+    "desktop /de/reservierung": 0,
+    "desktop /de/kontakt": 0,
+    "desktop /de/impressum": 0,
+    "desktop /de/datenschutz": 0,
+    "desktop /en": 0,
+    "desktop /en/menu": 0,
+    "desktop /en/reservations": 0,
+    "desktop /en/contact": 0,
+    "desktop /en/imprint": 0,
+    "desktop /en/privacy": 0,
+    "mobile /de": 0,
+    "mobile /de/speisekarte": 0,
+    "mobile /de/reservierung": 0,
+    "mobile /de/kontakt": 0,
+    "mobile /de/impressum": 0,
+    "mobile /de/datenschutz": 0,
+    "mobile /en": 0,
+    "mobile /en/menu": 0,
+    "mobile /en/reservations": 0,
+    "mobile /en/contact": 0,
+    "mobile /en/imprint": 0,
+    "mobile /en/privacy": 0
+  },
+  "perf": {
+    "/de": {
+      "lcp": 1624,
+      "cls": 0.026,
+      "ttfb": 151,
+      "jsKB": 487
+    },
+    "/de/speisekarte": {
+      "lcp": 812,
+      "cls": 0,
+      "ttfb": 151,
+      "jsKB": 466
+    },
+    "/de/kontakt": {
+      "lcp": 804,
+      "cls": 0,
+      "ttfb": 152,
+      "jsKB": 474
+    }
+  }
+}

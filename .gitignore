@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+.vercel
+test-results/
+tests/e2e/screenshots/
+*.tsbuildinfo
+next-env.d.ts
+*.zip

@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Design tokens ─────────────────────────
+   Palette: paper (unbleached linen), ink (warm anthracite),
+   Saperavi wine, brass, moss. Brass is decorative or large-text only
+   on paper; use --color-brass-ink for small text (WCAG AA). */
+@theme {
+  --color-paper: #f3ede2;
+  --color-paper-2: #e9e0cf;
+  --color-ink: #1f1c19;
+  --color-ink-soft: #4a443d;
+  --color-line: #cfc3ad;
+  --color-wine: #6b1f2a;
+  --color-wine-deep: #4a141c;
+  --color-brass: #a07a38;
+  --color-brass-ink: #7a5a22;
+  --color-brass-light: #d2ae6a;
+  --color-moss: #4e5a3c;
+  --color-error: #9b1c1c;
+  --color-ok: #2f5233;
+
+  --font-serif: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --font-ka: var(--font-noto-ka), "Noto Serif Georgian", serif;
+
+  --text-display: clamp(2.25rem, 1.5rem + 3.4vw, 4.25rem);
+  --text-display--line-height: 1.04;
+  --text-title: clamp(1.75rem, 1.35rem + 1.7vw, 2.75rem);
+  --text-title--line-height: 1.1;
+
+  --breakpoint-xs: 24rem;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: 5.5rem;
+    color-scheme: light;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-feature-settings: "kern", "liga";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+  p { text-wrap: pretty; }
+  /* Grid items may shrink below their min-content width (long German compounds at large text sizes) */
+  .grid > * { min-width: 0; }
+  p, li, dd, address, mark { overflow-wrap: break-word; }
+  a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  ::selection { background: var(--color-wine); color: var(--color-paper); }
+
+  :focus-visible {
+    outline: 2px solid var(--color-wine);
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+  .on-dark :focus-visible { outline-color: var(--color-brass-light); }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 78rem; margin-inline: auto; padding-inline: 1.25rem; }
+  @media (min-width: 48rem) { .wrap { padding-inline: 2.5rem; } }
+
+  /* Small caps label – the recurring "kicker" above headings */
+  .kicker {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-brass-ink);
+    overflow-wrap: anywhere;
+  }
+  .on-dark .kicker { color: var(--color-brass-light); }
+
+  .rule { border: 0; border-top: 1px solid var(--color-line); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+    min-height: 3rem; padding: 0.75rem 1.5rem;
+    font-weight: 600; font-size: 1rem; letter-spacing: 0.01em; line-height: 1.2;
+    border: 1px solid transparent; border-radius: 2px;
+    text-decoration: none;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  }
+  .btn-primary { background: var(--color-wine); color: var(--color-paper); }
+  .btn-primary:hover { background: var(--color-wine-deep); }
+  .btn-ghost { border-color: var(--color-ink); color: var(--color-ink); }
+  .btn-ghost:hover { background: var(--color-ink); color: var(--color-paper); }
+  .on-dark .btn-ghost { border-color: var(--color-paper); color: var(--color-paper); }
+  .on-dark .btn-ghost:hover { background: var(--color-paper); color: var(--color-ink); }
+
+  .link-arrow {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    min-height: 2.75rem;
+    font-weight: 600; text-decoration: underline; text-decoration-color: var(--color-brass);
+    text-underline-offset: 0.35em;
+  }
+  .link-arrow:hover { text-decoration-color: currentColor; }
+
+  /* Placeholder frames: hatched linen, clearly not a photo */
+  .ph {
+    position: relative; overflow: hidden;
+    background-color: var(--color-paper-2);
+    background-image: repeating-linear-gradient(135deg, transparent 0 11px, rgb(160 122 56 / 0.18) 11px 12px);
+    border: 1px solid var(--color-line);
+  }
+
+  .prose-legal h2 { font-size: 1.5rem; margin-top: 2.5rem; margin-bottom: 0.75rem; }
+  .prose-legal h3 { font-size: 1.2rem; margin-top: 1.75rem; margin-bottom: 0.5rem; }
+  .prose-legal p, .prose-legal ul { margin-bottom: 1rem; max-width: 68ch; }
+  .prose-legal ul { list-style: disc; padding-left: 1.25rem; }
+  .prose-legal a { text-decoration: underline; overflow-wrap: anywhere; }
+  .todo { background: #f6e3a8; padding: 0 0.25em; font-weight: 600; overflow-wrap: anywhere; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+dialog::backdrop { background: rgb(20 18 16 / 0.72); }

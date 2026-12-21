@@ -1,0 +1,54 @@
+
+Routing & links
+  ✔ / redirects to preferred language (de, en)
+  ✔ all 12 pages return 200 – 12 pages
+  ✔ internal folder URL redirects to localized slug (/de/menu → /de/speisekarte)
+  ✔ unknown page returns 404
+  ✔ every internal link on every page resolves (no 404) – 12 unique internal links
+  ✔ menu anchors exist for every section link – 7 sections, 48 dishes rendered
+  ✔ tel:, mailto: and external links are well-formed
+  ✔ language switch keeps the page (DE Speisekarte → EN menu)
+
+Security headers & exposure
+  ✔ security headers on pages
+  ✔ no inline script runs without nonce (CSP enforced in browser)
+  ✔ no source maps served – 9 bundles checked
+
+Cookie consent / third parties
+  ✔ 1. first visit: no cookies, no storage, no third-party request on any page – 0 cookies, 0 storage keys, 0 external requests
+  ✔ 2. reject all: choice stored, map stays local
+  ✔ 3. individual consent (map switch + save) loads OSM only after consent
+  ✔ 4. allow all, 5. withdraw, 6. revisit
+  ✔ click-to-load map without stored consent (one-off)
+  ✔ reject and accept are equally prominent (same button style)
+
+Contact form & API
+  ✔ client-side validation shows field errors and focuses first invalid field
+  ✔ real submission via browser → mail delivered to SMTP, success shown only afterwards – 1 mail received by SMTP sink
+  ✔ API: CSRF – foreign Origin and missing Origin rejected (403)
+  ✔ API: honeypot and too-fast submissions rejected, nothing sent
+  ✔ API: server-side validation (422 with field list), oversized body (413), malformed JSON (400)
+  ✔ API: header injection attempt does not create extra recipients – sent with folded name, single recipient
+  ✔ API: SMTP not configured → 503 not_configured (no false success)
+  ✔ UI: not_configured shows error with direct contact alternatives
+  ✔ API: rate limit (429 after 5 requests / 10 min per client) – 503,503,503,503,503,429,429
+  ✔ API: GET not allowed
+  ✔ server logs contain no personal data from submissions
+
+Interaction & accessibility
+  ✔ mobile navigation: open, focus inside, Escape closes and returns focus, navigates
+  ✔ gallery lightbox: opens, arrow keys step, Escape closes, focus returns
+  ✔ keyboard: skip link is first focusable and targets main
+  ✔ axe-core WCAG 2.2 A/AA: no violations (desktop + mobile, all pages) – 24 page/viewport combinations
+
+Viewports
+  ✔ no horizontal overflow on any page/viewport – 9 viewports × 12 pages
+  ✔ 200% text size at 320px: no horizontal overflow
+  ✔ touch targets ≥ 44×44 px for interactive elements (mobile, all pages)
+  ✔ mobile quick bar never covers the last content (footer fully reachable)
+  ✔ reduced motion respected (no smooth scroll, transitions ~0)
+
+Performance (lab, local server, Chromium)
+  ✔ LCP / CLS / transferred JS on mobile emulation (4× CPU, Fast-3G-like) – {"/de":{"lcp":1624,"cls":0.026,"ttfb":151,"jsKB":487},"/de/speisekarte":{"lcp":812,"cls":0,"ttfb":151,"jsKB":466},"/de/kontakt":{"lcp":804,"cls":0,"ttfb":152,"jsKB":474}}
+
+38 passed, 0 failed
