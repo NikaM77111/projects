@@ -12,3 +12,4 @@ tests/e2e/screenshots/
 *.tsbuildinfo
 next-env.d.ts
 *.zip
+golden-fleece-startseite.html
